@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+</head>
+<body>
+    <center>
+    <h1>Tic Tac Toe</h1>
+    <br>
+    <div id="main">
+        <div class="box" onClick="Checkplayer(0)"></div>
+        <div class="box" onClick="Checkplayer(1)"></div>
+        <div class="box" onClick="Checkplayer(2)"></div>
+        <div class="box" onClick="Checkplayer(3)"></div>
+        <div class="box" onClick="Checkplayer(4)"></div>
+        <div class="box" onClick="Checkplayer(5)"></div>
+        <div class="box" onClick="Checkplayer(6)"></div>
+        <div class="box" onClick="Checkplayer(7)"></div>
+        <div class="box" onClick="Checkplayer(8)"></div>
+    </div>
+    <h3>O's turn</h3>
+    <button onclick="resetGame()">Reset Game</button>
+    </center>
+        <script>
+       let player = "O";
+        let MatchFinish = false;
+
+        function Checkplayer(index) {
+            let boxes = document.getElementsByClassName('box');
+            let heading = document.getElementsByTagName('h3')[0];
+
+            if (boxes[index].innerHTML == "" && MatchFinish == false) {
+                boxes[index].innerHTML = player;
+
+                let b0 = boxes[0].innerHTML;
+                let b1 = boxes[1].innerHTML;
+                let b2 = boxes[2].innerHTML;
+                let b3 = boxes[3].innerHTML;
+                let b4 = boxes[4].innerHTML;
+                let b5 = boxes[5].innerHTML;
+                let b6 = boxes[6].innerHTML;
+                let b7 = boxes[7].innerHTML;
+                let b8 = boxes[8].innerHTML;
+
+                if (b0 != "" && b0 == b1 && b1 == b2) {
+                    heading.innerHTML = player + " is the Winner";
+                    MatchFinish = true;
+                    return;
+                }
+                else if (b3 != "" && b3 == b4 && b4 == b5) {
+                    heading.innerHTML = player + " is the Winner";
+                    MatchFinish = true;
+                    return;
+                }
+                else if (b6 != "" && b6 == b7 && b7 == b8) {
+                    heading.innerHTML = player + " is the Winner";
+                    MatchFinish = true;
+                    return;
+                }
+                else if (b0 != "" && b0 == b3 && b3 == b6) {
+                    heading.innerHTML = player + " is the Winner";
+                    MatchFinish = true;
+                    return;
+                }
+                else if (b1 != "" && b1 == b4 && b4 == b7) {
+                    heading.innerHTML = player + " is the Winner";
+                    MatchFinish = true;
+                    return;
+                }
+                else if (b2 != "" && b2 == b5 && b5 == b8) {
+                    heading.innerHTML = player + " is the Winner";
+                    MatchFinish = true;
+                    return;
+                }
+                else if (b0 != "" && b0 == b4 && b4 == b8) {
+                    heading.innerHTML = player + " is the Winner";
+                    MatchFinish = true;
+                    return;
+                }
+                else if (b2 != "" && b2 == b4 && b4 == b6) {
+                    heading.innerHTML = player + " is the Winner";
+                    MatchFinish = true;
+                    return;
+                }
+                else if (b0 != "" && b1 != "" && b2 != "" && b3 != "" && b4 != "" && b5 != "" && b6 != "" && b7 != "" && b8 != "") {
+                    heading.innerHTML = "Match Draw";
+                    MatchFinish = true;
+                    return;
+                }
+
+                if (player == "O") {
+                    player = "X";
+                }
+                else {
+                    player = "O";
+                }
+                heading.innerHTML = player + "'s turn";
+            }
+        }
+
+        function resetGame() {
+            let boxes = document.getElementsByClassName('box');
+            for (let i = 0; i < 9; i++) {
+                boxes[i].innerHTML = "";
+            }
+            player = "O";
+            MatchFinish = false;
+            document.getElementsByTagName('h3')[0].innerHTML = "O's turn";
+        }
+    </script>
+</body>
+</html>
